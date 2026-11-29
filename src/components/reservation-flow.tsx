@@ -176,6 +176,7 @@ export function ReservationFlow({ labels, locale }: Props) {
           email,
           phone,
           specialRequests,
+          locale,
         }),
       });
       const payload = (await response.json()) as { error?: string };
