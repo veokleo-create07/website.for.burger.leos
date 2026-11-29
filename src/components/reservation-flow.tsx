@@ -102,7 +102,7 @@ export function ReservationFlow({ labels, locale }: Props) {
   const dayOfWeek = selectedDateObject.getDay();
   const isWeekend = dayOfWeek === 0 || dayOfWeek === 6;
   const openingStart = isWeekend ? 15 * 60 : 12 * 60;
-  const latestStart = 20 * 60 + 30 - duration;
+  const latestStart = 20 * 60 + 30;
   const timeSlots = useMemo(() => {
     const slots: string[] = [];
     for (let minutes = openingStart; minutes <= latestStart; minutes += 30) {
