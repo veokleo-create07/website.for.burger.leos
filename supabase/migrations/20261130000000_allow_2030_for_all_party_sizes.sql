@@ -4,11 +4,11 @@ create or replace function public.reservation_window(p_date date)
 returns table (opens_at time, closes_at time)
 language sql
 immutable
-as $
+as $func$
   select
     case when extract(isodow from p_date) between 1 and 5 then time '12:00' else time '15:00' end,
     time '21:00';
-$;
+$func$;
 
 
 create or replace function public.get_reservation_availability(
