@@ -61,7 +61,7 @@
       "address": "Seelandstraße 9",
       "city": "23569 Lübeck-Kücknitz",
       "hours": "Montag–Freitag · 12:00–21:00",
-      "closed": "Samstag–Sonntag · 16:00–21:00",
+      "closed": "Samstag–Sonntag · 15:00–21:00",
       "phone": "Telefon: +49 451 70323040"
     },
     "footer": {
@@ -96,7 +96,7 @@
     "back": "Zurück",
     "selectTime": "Uhrzeit wählen",
     "openingHours": "Öffnungszeiten",
-    "openingHoursNote": "Montag–Freitag · 12:00–21:00. Samstag–Sonntag · 17:00–21:00.",
+    "openingHoursNote": "Montag–Freitag · 12:00–21:00. Samstag–Sonntag · 15:00–21:00.",
     "holidayClosed": "Über die Feiertage bleibt Leo’s geschlossen: 30. und 31. Dezember sowie 1. und 2. Januar. Ab dem 3. Januar sind wir wieder geöffnet!",
     "fullyBooked": "Am 22. Januar sind wir leider vollständig ausgebucht.",
     "timeUnavailable": "Für diesen Termin nicht verfügbar.",
