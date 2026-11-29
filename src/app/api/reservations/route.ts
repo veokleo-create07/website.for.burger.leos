@@ -68,7 +68,6 @@ const sendReservationConfirmation = async ({
   if (!apiKey) return;
 
   const from = process.env.RESEND_FROM_EMAIL ?? "reservations@leosburgerkuecknitz.de";
-  const replyTo = process.env.RESEND_REPLY_TO ?? "eva@juiceandburger.de";
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL
     ?? (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "https://leosburgerkuecknitz.de");
   const language = locale === "de"
@@ -171,7 +170,6 @@ const sendReservationConfirmation = async ({
     body: JSON.stringify({
       from: `Leo’s Juice & Burger <${from}>`,
       to: [email],
-      reply_to: replyTo,
       subject: language.subject,
       html,
     }),
