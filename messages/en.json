@@ -61,7 +61,7 @@
       "address": "Seelandstraße 9",
       "city": "23569 Lübeck-Kücknitz",
       "hours": "Monday–Friday · 12:00–21:00",
-      "closed": "Saturday–Sunday · 16:00–21:00",
+      "closed": "Saturday–Sunday · 15:00–21:00",
       "phone": "Phone: +49 451 70323040"
     },
     "footer": {
@@ -96,7 +96,7 @@
     "back": "Back",
     "selectTime": "Select your time",
     "openingHours": "Opening hours",
-    "openingHoursNote": "Monday–Friday · 12:00–21:00. Saturday–Sunday · 17:00–21:00.",
+    "openingHoursNote": "Monday–Friday · 12:00–21:00. Saturday–Sunday · 15:00–21:00.",
     "holidayClosed": "Leo’s is closed for the holidays on December 30–31 and January 1–2. We’re open again from January 3!",
     "fullyBooked": "We’re fully booked on January 22." ,
     "timeUnavailable": "Unavailable for this date.",
