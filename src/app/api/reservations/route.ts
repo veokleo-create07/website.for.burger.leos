@@ -40,6 +40,148 @@ const isDate = (value: unknown): value is string =>
 const isTime = (value: unknown): value is string =>
   typeof value === "string" && /^([01]\d|2[0-3]):[0-5]\d$/.test(value);
 
+const escapeHtml = (value: string) =>
+  value.replace(/[&<>"']/g, (character) => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;",
+  })[character] ?? character);
+
+type ConfirmationEmailArgs = {
+  locale: "de" | "en";
+  reservation: ReservationResult;
+  email: string;
+  phone: string;
+  specialRequests: unknown[];
+};
+
+const sendReservationConfirmation = async ({
+  locale,
+  reservation,
+  email,
+  phone,
+  specialRequests,
+}: ConfirmationEmailArgs) => {
+  const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey) return;
+
+  const from = process.env.RESEND_FROM_EMAIL ?? "reservations@leosburgerkuecknitz.de";
+  const replyTo = process.env.RESEND_REPLY_TO ?? "eva@juiceandburger.de";
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL
+    ?? (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "https://leosburgerkuecknitz.de");
+  const language = locale === "de"
+    ? {
+        subject: "Deine Reservierung bei Leo’s ist bestätigt",
+        greeting: "Hallo",
+        intro: "Deine Reservierung bei Leo’s Juice & Burger in Lübeck-Kücknitz ist bestätigt. Wir freuen uns auf deinen Besuch!",
+        details: "DEINE RESERVIERUNGSDETAILS",
+        name: "Name",
+        date: "Datum",
+        time: "Uhrzeit",
+        guests: "Gäste",
+        duration: "Aufenthaltsdauer",
+        phone: "Telefon",
+        email: "E-Mail",
+        requests: "Besondere Wünsche",
+        none: "Keine",
+        closing: "Bis bald bei Leo’s!",
+        questions: "Bei Fragen erreichst du uns unter",
+      }
+    : {
+        subject: "Your reservation at Leo’s is confirmed",
+        greeting: "Hey",
+        intro: "Your reservation at Leo’s Juice & Burger in Lübeck-Kücknitz is confirmed. We look forward to your visit!",
+        details: "YOUR RESERVATION DETAILS",
+        name: "Name",
+        date: "Date",
+        time: "Time",
+        guests: "Guests",
+        duration: "Length of stay",
+        phone: "Phone",
+        email: "Email",
+        requests: "Special requests",
+        none: "None",
+        closing: "See you soon at Leo’s!",
+        questions: "If you have any questions, reach us at",
+      };
+
+  const dateLabel = new Intl.DateTimeFormat(locale === "de" ? "de-DE" : "en-US", {
+    timeZone: "Europe/Berlin",
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  }).format(new Date(`${reservation.reservation_date}T12:00:00`));
+  const durationLabel = locale === "de"
+    ? reservation.duration_minutes === 60 ? "1 Stunde" : "1 Stunde 30 Minuten"
+    : reservation.duration_minutes === 60 ? "1 hour" : "1 hour 30 minutes";
+  const requestLabels: Record<string, string> = locale === "de"
+    ? { children: "Kinder dabei / Hochstuhl", dog: "Hund dabei" }
+    : { children: "Bringing children / high chair", dog: "Bringing a dog" };
+  const requestLabel = specialRequests
+    .filter((request): request is string => typeof request === "string")
+    .map((request) => requestLabels[request] ?? request)
+    .join(", ") || language.none;
+
+  const rows = [
+    [language.name, reservation.guest_name],
+    [language.date, dateLabel],
+    [language.time, reservation.start_time.slice(0, 5)],
+    [language.guests, String(reservation.guests)],
+    [language.duration, durationLabel],
+    [language.phone, phone],
+    [language.email, email],
+    [language.requests, requestLabel],
+  ].map(([label, value]) => `
+    <tr>
+      <td style="padding:14px 0;border-bottom:1px solid #303238;color:#9da0a7;font-size:15px;">${escapeHtml(label)}</td>
+      <td style="padding:14px 0;border-bottom:1px solid #303238;color:#f7f7f8;font-size:15px;font-weight:700;text-align:right;">${escapeHtml(value)}</td>
+    </tr>`).join("");
+
+  const html = `<!doctype html>
+<html lang="${locale}">
+  <body style="margin:0;background:#17181c;color:#f7f7f8;font-family:Arial,Helvetica,sans-serif;">
+    <div style="max-width:680px;margin:0 auto;padding:42px 24px 48px;background:#202126;">
+      <div style="text-align:center;padding:8px 0 34px;">
+        <img src="${escapeHtml(siteUrl)}/images/leo-logo.png" width="112" height="112" alt="Leo’s Juice &amp; Burger" style="display:inline-block;object-fit:contain;">
+      </div>
+      <h1 style="margin:0 0 24px;color:#ffffff;font-size:34px;line-height:1.2;">${escapeHtml(language.greeting)} ${escapeHtml(reservation.guest_name)},</h1>
+      <p style="margin:0;color:#bfc1c6;font-size:21px;line-height:1.55;">
+        ${escapeHtml(language.intro).replace("Leo’s Juice & Burger", "<span style=\"color:#f2d98b\">Leo’s Juice &amp; Burger</span>")}
+      </p>
+      <h2 style="margin:48px 0 18px;color:#2bb673;font-size:15px;letter-spacing:3px;">${escapeHtml(language.details)}</h2>
+      <div style="border:1px solid #1b8b4f;border-radius:10px;padding:10px 34px;">
+        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border-collapse:collapse;">${rows}</table>
+      </div>
+      <p style="margin:34px 0 0;color:#f7f7f8;font-size:18px;line-height:1.5;">${escapeHtml(language.closing)}</p>
+      <p style="margin:18px 0 0;color:#9da0a7;font-size:15px;line-height:1.5;">${escapeHtml(language.questions)} <a href="tel:+4945170323040" style="color:#75a7ff;">+49 451 70323040</a>.</p>
+      <p style="margin:34px 0 0;color:#676a72;font-size:12px;">Leo’s Juice &amp; Burger · Lübeck-Kücknitz</p>
+    </div>
+  </body>
+</html>`;
+
+  const response = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${apiKey}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      from: `Leo’s Juice & Burger <${from}>`,
+      to: [email],
+      reply_to: replyTo,
+      subject: language.subject,
+      html,
+    }),
+  });
+
+  if (!response.ok) {
+    console.error("Resend reservation email failed with status", response.status);
+  }
+};
+
 export async function POST(request: NextRequest) {
   let body: Record<string, unknown>;
   try {
@@ -55,6 +197,7 @@ export async function POST(request: NextRequest) {
   const email = typeof body.email === "string" ? body.email.trim() : "";
   const phone = typeof body.phone === "string" ? body.phone.trim() : "";
   const specialRequests = Array.isArray(body.specialRequests) ? body.specialRequests : [];
+  const locale = body.locale === "en" ? "en" : "de";
 
   const todayInBerlin = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date()).reduce<Record<string, string>>((values, part) => { values[part.type] = part.value; return values; }, {});
   const berlinToday = todayInBerlin.year + "-" + todayInBerlin.month + "-" + todayInBerlin.day;
@@ -84,6 +227,12 @@ export async function POST(request: NextRequest) {
 
   const reservation = Array.isArray(data) ? data[0] : data;
   if (!reservation) return NextResponse.json({ error: "Reservation could not be completed." }, { status: 500 });
+
+  try {
+    await sendReservationConfirmation({ locale, reservation, email, phone, specialRequests });
+  } catch (error) {
+    console.error("Resend reservation email failed", error instanceof Error ? error.message : "unknown error");
+  }
 
   return NextResponse.json({
     reservation: {
