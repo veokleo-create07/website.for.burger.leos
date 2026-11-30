@@ -38,7 +38,12 @@ export async function supabaseRpc<T>(
       return { data: null, error: body || "supabase_request_failed" };
     }
 
-    return { data: (await response.json()) as T, error: null };
+    if (response.status === 204) return { data: null, error: null };
+
+    const responseBody = await response.text();
+    if (!responseBody) return { data: null, error: null };
+
+    return { data: JSON.parse(responseBody) as T, error: null };
   } catch {
     return { data: null, error: "supabase_request_failed" };
   }
