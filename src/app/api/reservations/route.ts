@@ -161,7 +161,7 @@ const sendReservationConfirmation = async ({
         <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border-collapse:collapse;">${rows}</table>
       </div>
       <p style="margin:26px 0 0;color:#f7f7f8;font-size:16px;line-height:1.5;">${escapeHtml(language.closing)}</p>
-      <p style="margin:14px 0 0;color:#9da0a7;font-size:14px;line-height:1.5;">${escapeHtml(language.questions)} <a href="tel:+4945170323040" style="color:#75a7ff;">+49 451 70323040</a>.</p>${cancellationToken ? `<p style="margin:24px 0 0;text-align:center;"><a href="${escapeHtml(`${siteUrl}/api/reservations/cancel?id=${encodeURIComponent(reservation.id)}&token=${encodeURIComponent(cancellationToken)}&locale=${locale}`)}" style="display:inline-block;padding:12px 18px;border:1px solid #e8693f;border-radius:999px;color:#f2d98b;text-decoration:none;font-size:13px;font-weight:700;">${escapeHtml(language.cancel)}</a></p>` : ""}
+      <p style="margin:14px 0 0;color:#9da0a7;font-size:14px;line-height:1.5;">${escapeHtml(language.questions)} <a href="tel:+4945170323040" style="color:#75a7ff;">+49 451 70323040</a>.</p><p style="margin:24px 0 0;text-align:center;"><a href="${escapeHtml(`${siteUrl}/api/reservations/cancel?id=${encodeURIComponent(reservation.id)}&token=${encodeURIComponent(cancellationToken ?? "")}&locale=${locale}`)}" style="display:inline-block;padding:13px 22px;background:#e8693f;border:1px solid #f6a082;border-radius:999px;color:#1b100a;text-decoration:none;font-size:13px;font-weight:700;">${escapeHtml(language.cancel)}</a></p>
       <p style="margin:26px 0 0;color:#676a72;font-size:11px;">Leo’s Juice &amp; Burger · Lübeck-Kücknitz</p>
     </div></td></tr></table>
   </body>
