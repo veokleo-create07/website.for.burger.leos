@@ -56,7 +56,7 @@ const validParams = (request: NextRequest) => {
   const params = request.nextUrl.searchParams;
   const id = params.get("id") ?? "";
   const token = params.get("token") ?? "";
-  const locale = params.get("locale") === "en" ? "en" : "de";
+  const locale: "de" | "en" = params.get("locale") === "en" ? "en" : "de";
   return { id, token, locale, valid: /^[0-9a-f-]{36}$/i.test(id) && /^[0-9a-f]{64}$/i.test(token) };
 };
 
