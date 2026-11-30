@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { createHash, randomBytes } from "crypto";
 import { supabaseRpc } from "@/lib/supabase-admin";
 
 export const runtime = "nodejs";
@@ -55,6 +56,7 @@ type ConfirmationEmailArgs = {
   email: string;
   phone: string;
   specialRequests: unknown[];
+  cancellationToken?: string;
 };
 
 const sendReservationConfirmation = async ({
@@ -63,6 +65,7 @@ const sendReservationConfirmation = async ({
   email,
   phone,
   specialRequests,
+  cancellationToken,
 }: ConfirmationEmailArgs) => {
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) return;
@@ -87,6 +90,7 @@ const sendReservationConfirmation = async ({
         none: "Keine",
         closing: "Bis bald bei Leo’s!",
         questions: "Bei Fragen erreichst du uns unter",
+        cancel: "Reservierung stornieren",
       }
     : {
         subject: "Your reservation at Leo’s is confirmed",
@@ -104,6 +108,7 @@ const sendReservationConfirmation = async ({
         none: "None",
         closing: "See you soon at Leo’s!",
         questions: "If you have any questions, reach us at",
+        cancel: "Cancel reservation",
       };
 
   const dateLabel = new Intl.DateTimeFormat(locale === "de" ? "de-DE" : "en-US", {
@@ -156,7 +161,7 @@ const sendReservationConfirmation = async ({
         <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border-collapse:collapse;">${rows}</table>
       </div>
       <p style="margin:26px 0 0;color:#f7f7f8;font-size:16px;line-height:1.5;">${escapeHtml(language.closing)}</p>
-      <p style="margin:14px 0 0;color:#9da0a7;font-size:14px;line-height:1.5;">${escapeHtml(language.questions)} <a href="tel:+4945170323040" style="color:#75a7ff;">+49 451 70323040</a>.</p>
+      <p style="margin:14px 0 0;color:#9da0a7;font-size:14px;line-height:1.5;">${escapeHtml(language.questions)} <a href="tel:+4945170323040" style="color:#75a7ff;">+49 451 70323040</a>.</p>${cancellationToken ? `<p style="margin:24px 0 0;text-align:center;"><a href="${escapeHtml(`${siteUrl}/api/reservations/cancel?id=${encodeURIComponent(reservation.id)}&token=${encodeURIComponent(cancellationToken)}&locale=${locale}`)}" style="display:inline-block;padding:12px 18px;border:1px solid #e8693f;border-radius:999px;color:#f2d98b;text-decoration:none;font-size:13px;font-weight:700;">${escapeHtml(language.cancel)}</a></p>` : ""}
       <p style="margin:26px 0 0;color:#676a72;font-size:11px;">Leo’s Juice &amp; Burger · Lübeck-Kücknitz</p>
     </div></td></tr></table>
   </body>
@@ -227,8 +232,22 @@ export async function POST(request: NextRequest) {
   const reservation = Array.isArray(data) ? data[0] : data;
   if (!reservation) return NextResponse.json({ error: "Reservation could not be completed." }, { status: 500 });
 
+  const cancellationToken = randomBytes(32).toString("hex");
+  const cancellationTokenHash = createHash("sha256").update(cancellationToken).digest("hex");
+  const cancellationTokenResult = await supabaseRpc("set_reservation_cancellation_token", {
+    p_id: reservation.id,
+    p_token_hash: cancellationTokenHash,
+  });
+
   try {
-    await sendReservationConfirmation({ locale, reservation, email, phone, specialRequests });
+    await sendReservationConfirmation({
+      locale,
+      reservation,
+      email,
+      phone,
+      specialRequests,
+      cancellationToken: cancellationTokenResult.error ? undefined : cancellationToken,
+    });
   } catch (error) {
     console.error("Resend reservation email failed", error instanceof Error ? error.message : "unknown error");
   }
