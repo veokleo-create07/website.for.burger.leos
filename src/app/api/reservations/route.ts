@@ -135,28 +135,28 @@ const sendReservationConfirmation = async ({
     [language.requests, requestLabel],
   ].map(([label, value]) => `
     <tr>
-      <td style="padding:14px 0;border-bottom:1px solid #303238;color:#9da0a7;font-size:15px;">${escapeHtml(label)}</td>
-      <td style="padding:14px 0;border-bottom:1px solid #303238;color:#f7f7f8;font-size:15px;font-weight:700;text-align:right;">${escapeHtml(value)}</td>
+      <td style="padding:11px 0;border-bottom:1px solid #303238;color:#9da0a7;font-size:14px;line-height:1.4;">${escapeHtml(label)}</td>
+      <td style="padding:11px 0;border-bottom:1px solid #303238;color:#f7f7f8;font-size:14px;line-height:1.4;font-weight:700;text-align:right;">${escapeHtml(value)}</td>
     </tr>`).join("");
 
   const html = `<!doctype html>
 <html lang="${locale}">
-  <body style="margin:0;background:#17181c;color:#f7f7f8;font-family:Arial,Helvetica,sans-serif;">
-    <div style="max-width:680px;margin:0 auto;padding:42px 24px 48px;background:#202126;">
-      <div style="text-align:center;padding:8px 0 34px;">
-        <img src="${escapeHtml(siteUrl)}/images/leo-logo.png" width="112" height="112" alt="Leo’s Juice &amp; Burger" style="display:inline-block;object-fit:contain;">
+  <body style="margin:0;background:#000000;color:#f7f7f8;font-family:Arial,Helvetica,sans-serif;">
+    <div style="box-sizing:border-box;max-width:640px;margin:0 auto;padding:32px 20px 36px;background:#000000;border:1px solid #2c2d31;border-radius:12px;">
+      <div style="text-align:center;padding:0 0 24px;">
+        <img src="${escapeHtml(siteUrl)}/images/leo-logo.png" width="88" height="88" alt="Leo’s Juice &amp; Burger" style="display:inline-block;object-fit:contain;">
       </div>
-      <h1 style="margin:0 0 24px;color:#ffffff;font-size:34px;line-height:1.2;">${escapeHtml(language.greeting)} ${escapeHtml(reservation.guest_name)},</h1>
-      <p style="margin:0;color:#bfc1c6;font-size:21px;line-height:1.55;">
+      <h1 style="margin:0 0 16px;color:#ffffff;font-size:26px;line-height:1.25;">${escapeHtml(language.greeting)} ${escapeHtml(reservation.guest_name)},</h1>
+      <p style="margin:0;color:#bfc1c6;font-size:16px;line-height:1.5;">
         ${escapeHtml(language.intro).replace("Leo’s Juice & Burger", "<span style=\"color:#f2d98b\">Leo’s Juice &amp; Burger</span>")}
       </p>
-      <h2 style="margin:48px 0 18px;color:#2bb673;font-size:15px;letter-spacing:3px;">${escapeHtml(language.details)}</h2>
-      <div style="border:1px solid #1b8b4f;border-radius:10px;padding:10px 34px;">
+      <h2 style="margin:32px 0 14px;color:#2bb673;font-size:12px;letter-spacing:2px;">${escapeHtml(language.details)}</h2>
+      <div style="border:1px solid #1b8b4f;border-radius:10px;padding:8px 20px;">
         <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border-collapse:collapse;">${rows}</table>
       </div>
-      <p style="margin:34px 0 0;color:#f7f7f8;font-size:18px;line-height:1.5;">${escapeHtml(language.closing)}</p>
-      <p style="margin:18px 0 0;color:#9da0a7;font-size:15px;line-height:1.5;">${escapeHtml(language.questions)} <a href="tel:+4945170323040" style="color:#75a7ff;">+49 451 70323040</a>.</p>
-      <p style="margin:34px 0 0;color:#676a72;font-size:12px;">Leo’s Juice &amp; Burger · Lübeck-Kücknitz</p>
+      <p style="margin:26px 0 0;color:#f7f7f8;font-size:16px;line-height:1.5;">${escapeHtml(language.closing)}</p>
+      <p style="margin:14px 0 0;color:#9da0a7;font-size:14px;line-height:1.5;">${escapeHtml(language.questions)} <a href="tel:+4945170323040" style="color:#75a7ff;">+49 451 70323040</a>.</p>
+      <p style="margin:26px 0 0;color:#676a72;font-size:11px;">Leo’s Juice &amp; Burger · Lübeck-Kücknitz</p>
     </div>
   </body>
 </html>`;
