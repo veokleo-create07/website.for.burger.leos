@@ -264,7 +264,7 @@ export function ReservationFlow({ labels, locale }: Props) {
                   <fieldset className="reservation-guest-fieldset">
                     <legend>{labels.guests}</legend>
                     <div className="reservation-guest-grid">
-                      {Array.from({ length: 10 }, (_, index) => index + 1).map((value) => (
+                      {Array.from({ length: 20 }, (_, index) => index + 1).map((value) => (
                         <button
                           type="button"
                           key={value}
