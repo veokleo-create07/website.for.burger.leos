@@ -3203,3 +3203,58 @@ body:has(.mobile-menu[open]) {
     font-size: clamp(2.8rem, 13vw, 5rem);
   }
 }
+
+
+/* Minimal homepage: reservation action only. */
+.simple-home {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: #f7f3e6;
+}
+
+.simple-home-button {
+  display: inline-flex;
+  min-height: 56px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #9a4f38;
+  border-radius: 999px;
+  padding: 0 34px;
+  background: #d87550;
+  color: #2b180d;
+  font-family: var(--font-body), sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  box-shadow: 0 8px 18px rgb(154 79 56 / 18%);
+  transition: transform 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+}
+
+.simple-home-button:hover {
+  background: #df815d;
+  box-shadow: 0 10px 22px rgb(154 79 56 / 24%);
+  transform: translateY(-2px);
+}
+
+.simple-home-button:active {
+  box-shadow: 0 4px 10px rgb(154 79 56 / 16%);
+  transform: translateY(0);
+}
+
+.simple-home-button:focus-visible {
+  outline: 3px solid #626b35;
+  outline-offset: 4px;
+}
+
+@media (max-width: 767px) {
+  .simple-home {
+    padding: 20px;
+  }
+
+  .simple-home-button {
+    width: min(100%, 320px);
+  }
+}
