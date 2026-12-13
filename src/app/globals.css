@@ -3862,18 +3862,35 @@ button[aria-label*="Zurück"] {
 
 
 
-/* Keep mobile sizing and controls consistent without changing the existing type system. */
+
+/* Match desktop typography on mobile; only scale widths to avoid overflow. */
 @media (max-width: 767px) {
   .reservation-title {
-    font-size: clamp(48px, 14vw, 88px);
-    line-height: .92;
+    max-width: 430px;
+    font-family: "Brush Script MT", "Segoe Script", var(--font-coiny), cursive;
+    font-size: clamp(54px, 6vw, 88px);
+    font-weight: 400;
+    line-height: .86;
     letter-spacing: -.04em;
   }
 
-  .reservation-section-heading strong,
+  .reservation-section-heading strong {
+    font-family: var(--font-bricolage-grotesque);
+    font-size: clamp(18px, 2.1vw, 26px);
+    font-weight: 650;
+    letter-spacing: -.03em;
+  }
+
   .reservation-guest-fieldset legend {
-    font-size: clamp(30px, 9vw, 48px);
-    line-height: .95;
+    font-family: var(--font-bricolage-grotesque);
+    font-size: 15px;
+    font-weight: 650;
+  }
+
+  .reservation-calendar-header strong {
+    font-family: var(--font-bricolage-grotesque);
+    font-size: 17px;
+    font-weight: 650;
   }
 
   .reservation-primary,
@@ -3882,22 +3899,9 @@ button[aria-label*="Zurück"] {
   .reservation-step-actions > button {
     min-height: 56px;
     border-radius: 999px;
-    font-size: 14px;
-    font-weight: 650;
   }
 
   .reservation-step-actions > button {
     width: 100%;
-  }
-
-  .reservation-calendar-header strong {
-    font-size: 16px;
-  }
-
-  .reservation-panel input,
-  .reservation-panel select,
-  .reservation-panel textarea {
-    min-height: 49px;
-    font-size: 16px;
   }
 }
