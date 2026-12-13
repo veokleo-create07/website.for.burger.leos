@@ -3858,3 +3858,58 @@ button[aria-label*="Zurück"] {
     padding: 0;
   }
 }
+
+
+
+/* Keep mobile reservation typography and controls visually consistent with desktop. */
+@media (max-width: 767px) {
+  .reservation-title,
+  .reservation-step h1,
+  .reservation-step h2,
+  .reservation-step h3,
+  .reservation-section-heading strong,
+  .reservation-guest-fieldset legend {
+    font-family: var(--font-heading), var(--font-bricolage-grotesque), sans-serif;
+    font-weight: 400;
+  }
+
+  .reservation-title {
+    font-size: clamp(48px, 14vw, 88px);
+    line-height: .92;
+    letter-spacing: -.04em;
+  }
+
+  .reservation-section-heading strong,
+  .reservation-guest-fieldset legend {
+    font-size: clamp(30px, 9vw, 48px);
+    line-height: .95;
+  }
+
+  .reservation-primary,
+  .reservation-secondary,
+  .reservation-submit,
+  .reservation-step-actions > button {
+    min-height: 56px;
+    border-radius: 999px;
+    font-family: var(--font-body), var(--font-inter), sans-serif;
+    font-size: 14px;
+    font-weight: 650;
+  }
+
+  .reservation-step-actions > button {
+    width: 100%;
+  }
+
+  .reservation-calendar-header strong {
+    font-family: var(--font-heading), var(--font-bricolage-grotesque), sans-serif;
+    font-size: 16px;
+  }
+
+  .reservation-panel input,
+  .reservation-panel select,
+  .reservation-panel textarea {
+    min-height: 49px;
+    font-family: var(--font-body), var(--font-inter), sans-serif;
+    font-size: 16px;
+  }
+}
