@@ -3823,3 +3823,38 @@ button[aria-label*="Zurück"] {
     width: 100%;
   }
 }
+
+
+
+/* Keep one clear surface per reservation step; remove nested wrapper cards. */
+.reservation-panel,
+.reservation-step {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0;
+}
+
+.reservation-panel {
+  min-width: 0;
+}
+
+.reservation-step {
+  width: 100%;
+}
+
+.reservation-calendar,
+.reservation-summary-card,
+.reservation-form,
+.reservation-details {
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 767px) {
+  .reservation-panel,
+  .reservation-step {
+    padding: 0;
+  }
+}
