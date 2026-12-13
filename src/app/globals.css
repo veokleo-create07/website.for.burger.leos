@@ -3586,3 +3586,90 @@ button[aria-label*="Zurück"] {
     transition-duration: .01ms !important;
   }
 }
+
+
+
+/* Reservation landing homepage */
+.simple-home {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: clamp(32px, 6vw, 88px) 20px;
+  background:
+    radial-gradient(circle at 50% 24%, rgb(255 254 250 / 75%), transparent 42%),
+    var(--cafe-ivory);
+}
+
+.simple-home-content {
+  width: min(760px, 100%);
+  display: grid;
+  justify-items: center;
+  gap: clamp(18px, 2.4vw, 28px);
+  text-align: center;
+}
+
+.simple-home-kicker {
+  margin: 0;
+  color: var(--cafe-ink);
+  font-family: var(--font-inter), system-ui, sans-serif;
+  font-size: clamp(12px, 1.4vw, 15px);
+  font-weight: 600;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+.simple-home-title {
+  max-width: 760px;
+  margin: 0;
+  color: var(--cafe-olive);
+  font-family: "Brush Script MT", "Segoe Script", var(--font-coiny), cursive;
+  font-size: clamp(68px, 10vw, 148px);
+  font-weight: 400;
+  line-height: .88;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+
+.simple-home-description {
+  max-width: 500px;
+  margin: 0;
+  color: var(--cafe-ink);
+  font-family: var(--font-inter), system-ui, sans-serif;
+  font-size: clamp(16px, 1.8vw, 21px);
+  line-height: 1.5;
+}
+
+.simple-home-button {
+  min-width: 230px;
+  min-height: 56px;
+  margin-top: 8px;
+  padding-inline: 32px;
+  font-size: 15px;
+}
+
+@media (max-width: 767px) {
+  .simple-home {
+    min-height: 100svh;
+    padding: 28px 20px 44px;
+  }
+
+  .simple-home-content {
+    gap: 18px;
+  }
+
+  .simple-home-title {
+    max-width: 340px;
+    font-size: clamp(58px, 18vw, 86px);
+    line-height: .92;
+  }
+
+  .simple-home-description {
+    max-width: 320px;
+    font-size: 16px;
+  }
+
+  .simple-home-button {
+    width: min(100%, 320px);
+    margin-top: 6px;
+  }
+}
