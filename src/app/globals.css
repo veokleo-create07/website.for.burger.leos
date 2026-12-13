@@ -4411,3 +4411,91 @@ h1, h2, h3, h4, h5, h6,
     font-size: clamp(4rem, 17vw, 5.125rem);
   }
 }
+
+
+
+/* Booking grid correction: the panel owns the middle and action columns. */
+@media (min-width: 901px) {
+  .reservation-layout {
+    grid-template-columns: minmax(240px, .9fr) minmax(0, 1.1fr) minmax(190px, .75fr);
+  }
+
+  .reservation-panel {
+    grid-column: 2 / 4;
+    display: block;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .reservation-step {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(180px, .75fr);
+    column-gap: clamp(24px, 4vw, 64px);
+    align-items: end;
+    min-width: 0;
+  }
+
+  .reservation-section-heading,
+  .reservation-calendar,
+  .reservation-holiday-message,
+  .reservation-time-picker,
+  .reservation-summary-card,
+  .reservation-fields,
+  .reservation-request-fieldset,
+  .reservation-allergy-note,
+  .reservation-submit-error {
+    grid-column: 1;
+    min-width: 0;
+  }
+
+  .reservation-section-heading {
+    align-self: start;
+  }
+
+  .reservation-calendar {
+    width: 100%;
+  }
+
+  .reservation-step-actions,
+  .reservation-step-actions-end {
+    grid-column: 2;
+    grid-row: 1 / -1;
+    align-self: end;
+    width: 100%;
+    padding: 0;
+  }
+
+  .reservation-step-actions > button,
+  .reservation-step-actions > a {
+    width: 100%;
+  }
+
+  .reservation-confirmation {
+    display: block;
+  }
+}
+
+@media (max-width: 900px) {
+  .reservation-panel {
+    grid-column: auto;
+  }
+
+  .reservation-step {
+    display: grid;
+    grid-template-columns: 1fr;
+    row-gap: 18px;
+  }
+
+  .reservation-step-actions,
+  .reservation-step-actions-end {
+    grid-column: 1;
+    grid-row: auto;
+  }
+}
+
+@media (max-width: 767px) {
+  .reservation-step {
+    row-gap: 14px;
+  }
+}
