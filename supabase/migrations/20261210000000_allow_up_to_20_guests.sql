@@ -12,7 +12,8 @@ alter table public.reservations
 
 alter table public.reservations
   add constraint reservations_guests_check
-  check (guests between 1 and 20);
+  check (guests between 1 and 20)
+  not valid;
 
 create or replace function public.reservation_duration(p_guests integer)
 returns integer
