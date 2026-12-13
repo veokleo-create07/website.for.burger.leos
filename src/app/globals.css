@@ -3281,7 +3281,7 @@ body {
 
 h1, h2, h3, h4, h5, h6 {
   color: var(--cafe-olive);
-  font-family: var(--font-coiny), "Trebuchet MS", cursive;
+  font-family: "Brush Script MT", "Segoe Script", var(--font-coiny), cursive;
   font-weight: 400;
   line-height: 1.05;
   letter-spacing: -0.02em;
@@ -3395,7 +3395,7 @@ button[aria-label*="Zurück"] {
 .reservation-step h3,
 .reservation-title {
   color: var(--cafe-olive);
-  font-family: var(--font-coiny), "Trebuchet MS", cursive;
+  font-family: "Brush Script MT", "Segoe Script", var(--font-coiny), cursive;
   font-weight: 400;
 }
 
