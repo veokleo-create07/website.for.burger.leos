@@ -10,10 +10,17 @@ export default async function LocalePage({ params }: PageProps<"/[locale]">) {
   const t = await getTranslations({ locale, namespace: "HomePage" });
 
   return (
-    <main className="simple-home">
-      <a className="simple-home-button" href={`/${locale}/reservierung`}>
-        {t("reserve")}
-      </a>
+    <main className="simple-home" aria-labelledby="simple-home-title">
+      <div className="simple-home-content">
+        <p className="simple-home-kicker">{t("location")}</p>
+        <h1 id="simple-home-title" className="simple-home-title">
+          {t("simpleTitle")}
+        </h1>
+        <p className="simple-home-description">{t("description")}</p>
+        <a className="simple-home-button" href={`/${locale}/reservierung`}>
+          {t("reserve")}
+        </a>
+      </div>
     </main>
   );
 }
